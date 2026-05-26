@@ -1,0 +1,5 @@
+$json = '{"id":"3c0a32b8-44f7-420e-a4b1-4939a002be0e","userName":"admin","realName":"管理员","password":"","phone":"13800138000","email":"admin@test.com","role":"管理员","createTime":"2026-05-22T15:15:53.853","updateTime":"2026-05-22T15:15:53.853","dataState":0}'
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+$token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjNjMGEzMmI4LTQ0ZjctNDIwZS1hNGIxLTQ5MzlhMDAyYmUwZSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJhZG1pbiIsInJlYWxOYW1lIjoiQWRtaW4gRmluYWwiLCJqdGkiOiJkYTFkZjA0Mi0zOWVkLTQzODAtYjBiNC02YjBjMjA2ZjE3NDEiLCJleHAiOjE3ODAyODA3MDUsImlzcyI6IldNUyIsImF1ZCI6IldNUyJ9.FqdFUHcpzS6a0DcN-rdicmvtTEBLtEcjEPuVBhcTY2Y"
+$response = Invoke-WebRequest -Uri "http://localhost:5002/api/user/update" -Method Post -ContentType "application/json; charset=utf-8" -Body $bytes -Headers @{Authorization="Bearer $token"}
+$response.Content
